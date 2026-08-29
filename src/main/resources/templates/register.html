@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Donor Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Blood Donor Availability Prediction</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/search}">Find Donor</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Donor Registration</h2>
+        <div class="error" th:if="${error}" th:text="${error}"></div>
+
+        <form method="post" th:action="@{/register}">
+            <div class="row">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" name="name" required/>
+                </div>
+                <div>
+                    <label>Age</label>
+                    <input type="number" name="age" min="18" max="65" required/>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Email (used to login)</label>
+                    <input type="email" name="email" required/>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input type="password" name="password" required/>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" required/>
+                </div>
+                <div>
+                    <label>Blood Group</label>
+                    <select name="bloodGroup" required>
+                        <option value="">-- select --</option>
+                        <option th:each="g : ${groups}" th:value="${g}" th:text="${g}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>City</label>
+                    <input type="text" name="city" required/>
+                </div>
+                <div>
+                    <label>Total Donations So Far</label>
+                    <input type="number" name="totalDonations" min="0" value="0"/>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Last Donation Date (leave empty if never)</label>
+                    <input type="date" name="lastDonationDate"/>
+                </div>
+                <div>
+                    <label>Willingness / Response Rate (%)</label>
+                    <input type="number" name="responseRate" min="0" max="100" value="50"/>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Register</button>
+            <a class="btn outline" th:href="@{/login}">Already registered? Login</a>
+        </form>
+    </div>
+</div>
+<footer>Mini Project &copy; 2026</footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Donor Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Blood Donor Availability Prediction</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/search}">Find Donor</a>
+        <a th:href="@{/register}">Register</a>
+    </nav>
+</header>
+
+<div class="container" style="max-width:460px">
+    <div class="card">
+        <h2>Donor Login</h2>
+        <div class="ok" th:if="${param.registered}">Registration successful. Please login.</div>
+        <div class="error" th:if="${error}" th:text="${error}"></div>
+
+        <form method="post" th:action="@{/login}">
+            <label>Email</label>
+            <input type="email" name="email" required/>
+            <label>Password</label>
+            <input type="password" name="password" required/>
+            <button class="btn" type="submit">Login</button>
+        </form>
+        <p class="muted" style="margin-top:14px">
+            New donor? <a th:href="@{/register}">Create an account</a>
+        </p>
+    </div>
+</div>
+<footer>Mini Project &copy; 2026</footer>
+</body>
+</html>

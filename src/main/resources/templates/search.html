@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Find Blood Donors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Blood Donor Availability Prediction</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/register}">Register</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Search Donors by Blood Group</h2>
+        <form method="get" th:action="@{/search}">
+            <div class="row">
+                <div>
+                    <label>Blood Group</label>
+                    <select name="bloodGroup" required>
+                        <option value="">-- select --</option>
+                        <option th:each="g : ${groups}" th:value="${g}" th:text="${g}"
+                                th:selected="${g == bloodGroup}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>City (optional)</label>
+                    <input type="text" name="city" th:value="${city}"/>
+                </div>
+            </div>
+            <button class="btn" type="submit">Search Donors</button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${donors != null}">
+        <h2>Results for <span th:text="${bloodGroup}"></span>
+            <span class="muted" th:text="'(' + ${#lists.size(donors)} + ' donors, sorted by availability)'"></span>
+        </h2>
+
+        <p class="muted" th:if="${#lists.isEmpty(donors)}">
+            No donors found for this blood group. Ask friends to register!
+        </p>
+
+        <table th:unless="${#lists.isEmpty(donors)}">
+            <tr>
+                <th>Name</th><th>Group</th><th>City</th><th>Phone</th>
+                <th>Donations</th><th>Prediction</th><th>Score</th>
+            </tr>
+            <tr th:each="d : ${donors}">
+                <td th:text="${d.name}"></td>
+                <td><span class="group-badge" th:text="${d.bloodGroup}"></span></td>
+                <td th:text="${d.city}"></td>
+                <td th:text="${d.phone}"></td>
+                <td th:text="${d.totalDonations}"></td>
+                <td>
+                    <span class="tag"
+                          th:classappend="${d.availabilityLabel == 'Highly Available'} ? 'high' :
+                                          (${d.availabilityLabel == 'Likely Available'} ? 'likely' :
+                                          (${d.availabilityLabel == 'May Be Available'} ? 'maybe' :
+                                          (${d.availabilityLabel == 'Not Eligible Yet'} ? 'no' : 'low')))"
+                          th:text="${d.availabilityLabel}"></span>
+                </td>
+                <td th:text="${d.availabilityScore} + '/100'"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+<footer>Mini Project &copy; 2026</footer>
+</body>
+</html>

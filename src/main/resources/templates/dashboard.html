@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>My Donor Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Blood Donor Availability Prediction</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/search}">Find Donor</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Welcome, <span th:text="${donor.name}">Donor</span></h2>
+        <table>
+            <tr><th>Blood Group</th><td><span class="group-badge" th:text="${donor.bloodGroup}"></span></td></tr>
+            <tr><th>Email</th><td th:text="${donor.email}"></td></tr>
+            <tr><th>Phone</th><td th:text="${donor.phone}"></td></tr>
+            <tr><th>City</th><td th:text="${donor.city}"></td></tr>
+            <tr><th>Age</th><td th:text="${donor.age}"></td></tr>
+            <tr><th>Total Donations</th><td th:text="${donor.totalDonations}"></td></tr>
+            <tr><th>Last Donation</th>
+                <td th:text="${donor.lastDonationDate != null} ? ${donor.lastDonationDate} : 'Never donated'"></td></tr>
+            <tr><th>Response Rate</th><td th:text="${donor.responseRate} + ' %'"></td></tr>
+            <tr><th>My Status</th>
+                <td th:text="${donor.available} ? 'Available' : 'Not Available'"></td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Real-Time Availability Prediction</h2>
+        <p>
+            <span class="tag"
+                  th:classappend="${donor.availabilityLabel == 'Highly Available'} ? 'high' :
+                                  (${donor.availabilityLabel == 'Likely Available'} ? 'likely' :
+                                  (${donor.availabilityLabel == 'May Be Available'} ? 'maybe' :
+                                  (${donor.availabilityLabel == 'Not Eligible Yet'} ? 'no' : 'low')))"
+                  th:text="${donor.availabilityLabel}">label</span>
+            <b style="margin-left:10px" th:text="'Score: ' + ${donor.availabilityScore} + '/100'"></b>
+        </p>
+        <div class="score-bar"><span th:style="'width:' + ${donor.availabilityScore} + '%'"></span></div>
+        <p class="muted" style="margin-top:10px">
+            Score is recalculated every time this page loads, using your latest behaviour data.
+        </p>
+
+        <form method="post" th:action="@{/donated}" style="display:inline">
+            <button class="btn" type="submit">I donated today</button>
+        </form>
+        <form method="post" th:action="@{/toggle-availability}" style="display:inline">
+            <button class="btn outline" type="submit"
+                    th:text="${donor.available} ? 'Mark me Not Available' : 'Mark me Available'"></button>
+        </form>
+    </div>
+</div>
+<footer>Mini Project &copy; 2026</footer>
+</body>
+</html>

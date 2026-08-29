@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Real-Time Blood Donor Availability Prediction</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Blood Donor Availability Prediction</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/search}">Find Donor</a>
+        <a th:href="@{/register}">Register</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h1>Real-Time Blood Donor Availability Prediction</h1>
+        <p>Using Donor Behavior Analytics. Register as a donor, keep your donation
+           history updated, and the system predicts in real time which donors are
+           most likely available right now.</p>
+        <a class="btn" th:href="@{/register}">Register as Donor</a>
+        <a class="btn outline" th:href="@{/search}">Search by Blood Group</a>
+        <p class="muted" style="margin-top:16px">
+            Registered donors: <b th:text="${totalDonors}">0</b>
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>How the prediction works</h2>
+        <table>
+            <tr><th>Behaviour factor</th><th>Weight</th></tr>
+            <tr><td>Days since last donation (90-day eligibility gap)</td><td>45%</td></tr>
+            <tr><td>Past response rate to requests</td><td>30%</td></tr>
+            <tr><td>Total donation history (loyalty)</td><td>15%</td></tr>
+            <tr><td>Donor's own availability status</td><td>10%</td></tr>
+        </table>
+        <p class="muted" style="margin-top:12px">
+            Final score 0-100 gives the label: Highly Available, Likely Available,
+            May Be Available, Unlikely, or Not Eligible Yet.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Blood groups in the system</h2>
+        <p>
+            <span class="group-badge" th:each="g : ${groups}" th:text="${g}" style="margin-right:8px">O+</span>
+        </p>
+    </div>
+</div>
+
+<footer>Mini Project &copy; 2026 - Blood Donor Availability Prediction</footer>
+</body>
+</html>
